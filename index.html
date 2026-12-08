@@ -9,12 +9,23 @@
 * { box-sizing: border-box; }
 body {
   font-family: Arial, sans-serif; margin: 0; padding: 0;
-  background: #0a0a10; color: #fff;
+  color: #fff;
+  background: linear-gradient(270deg, #2b0a3d, #5c0f5e, #7a0f4e, #b0146a, #ff2fa0, #5c0f5e);
+  background-size: 600% 600%;
+  animation: bgmove 14s ease infinite;
+  background-attachment: fixed;
+}
+@keyframes bgmove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 .header {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; gap: 10px;
-  padding: 12px 14px; background: #12101a;
+  padding: 12px 14px; background: rgba(16, 10, 24, 0.75);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 47, 160, 0.35);
 }
 .logo {
   width: 40px; height: 40px; border-radius: 50%;
@@ -23,9 +34,9 @@ body {
   font-weight: bold; font-size: 13px; color: #fff;
   border: 2px solid #ff2fa0;
 }
-.title { font-size: 22px; font-weight: bold; flex: 1; }
+.title { font-size: 22px; font-weight: bold; flex: 1; text-shadow: 0 0 12px rgba(255, 47, 160, 0.6); }
 .cartchip {
-  position: relative; background: #1c1626; border: 1px solid #ff2fa0;
+  position: relative; background: rgba(28, 22, 38, 0.85); border: 1px solid #ff2fa0;
   border-radius: 12px; padding: 8px 12px; font-size: 18px;
 }
 .cartchip .count {
@@ -34,8 +45,9 @@ body {
   border-radius: 10px; padding: 2px 6px; min-width: 18px; text-align: center;
 }
 .greet {
-  background: #1c1020; border-top: 1px solid #2a1f36; border-bottom: 1px solid #2a1f36;
-  padding: 10px 14px; text-align: center; font-size: 15px; color: #d9c8e6;
+  background: rgba(28, 16, 32, 0.75);
+  border-top: 1px solid rgba(42, 31, 54, 0.8); border-bottom: 1px solid rgba(42, 31, 54, 0.8);
+  padding: 10px 14px; text-align: center; font-size: 15px; color: #f0d9ee;
 }
 .greet b { color: #ff5cb8; }
 .grid {
@@ -43,9 +55,9 @@ body {
   padding: 14px; padding-bottom: 90px;
 }
 .card {
-  background: #171220; border: 1px solid rgba(255, 47, 160, 0.28);
+  background: rgba(23, 18, 32, 0.78); border: 1px solid rgba(255, 47, 160, 0.35);
   border-radius: 16px; padding: 10px;
-  box-shadow: 0 0 14px rgba(255, 47, 160, 0.18);
+  box-shadow: 0 0 14px rgba(255, 47, 160, 0.22);
 }
 .imgwrap { position: relative; margin-bottom: 10px; }
 .imgwrap img, .imgwrap .ph {
@@ -68,7 +80,7 @@ body {
   border-radius: 14px; padding: 4px 10px;
 }
 .spec {
-  font-size: 11px; letter-spacing: 2px; color: #9a8fa8;
+  font-size: 11px; letter-spacing: 2px; color: #b8a8c8;
   text-transform: uppercase; margin-bottom: 4px; min-height: 13px;
 }
 .name { font-size: 16px; font-weight: bold; line-height: 1.25; min-height: 40px; }
@@ -76,7 +88,7 @@ body {
 .add {
   width: 100%; border: none; border-radius: 24px; padding: 12px 0;
   font-size: 15px; font-weight: bold; color: #fff; cursor: pointer;
-  background: #ff2fa0;
+  background: linear-gradient(90deg, #ff2fa0, #b0146a);
   box-shadow: 0 0 16px rgba(255, 47, 160, 0.55);
 }
 .add:active { transform: scale(0.97); }
@@ -85,10 +97,10 @@ body {
   position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 20;
   border: none; border-radius: 16px; padding: 16px;
   font-size: 17px; font-weight: bold; color: #fff; cursor: pointer;
-  background: #ff2fa0;
+  background: linear-gradient(90deg, #ff2fa0, #7a0f4e, #b0146a);
   box-shadow: 0 0 20px rgba(255, 47, 160, 0.6);
 }
-.cartbar:disabled { background: #241d31; color: #6d6380; box-shadow: none; }
+.cartbar:disabled { background: rgba(36, 29, 49, 0.85); color: #6d6380; box-shadow: none; }
 </style>
 </head>
 <body>
