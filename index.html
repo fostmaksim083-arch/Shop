@@ -3,62 +3,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shop</title>
+<title>KKShop</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-body { font-family: sans-serif; margin: 0; padding: 15px;
-       background: var(--tg-theme-bg-color, #fff);
-       color: var(--tg-theme-text-color, #000); }
-.item { display: flex; align-items: center; gap: 12px; padding: 10px;
-        margin-bottom: 10px; border-radius: 12px;
-        background: var(--tg-theme-secondary-bg-color, #f2f2f2); }
-.item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
-.info { flex: 1; }
-.name { font-weight: bold; }
-.price { opacity: 0.7; }
-button { border: none; border-radius: 8px; padding: 8px 14px; font-size: 15px;
-         background: var(--tg-theme-button-color, #2481cc);
-         color: var(--tg-theme-button-text-color, #fff); }
-.cart { position: fixed; bottom: 15px; left: 15px; right: 15px;
-        padding: 14px; font-size: 16px; border-radius: 12px; }
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif; margin: 0; padding: 0;
+  background: #0a0a10; color: #fff;
+}
+.header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; background: #12101a;
+}
+.logo {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: conic-gradient(#ff2fa0, #7a2fd0, #ff2fa0);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: bold; font-size: 13px; color: #fff;
+  border: 2px solid #ff2fa0;
+}
+.title { font-size: 22px; font-weight: bold; flex: 1; }
+.cartchip {
+  position: relative; background: #1c1626; border: 1px solid #ff2fa0;
+  border-radius: 12px; padding: 8px 12px; font-size: 18px;
+}
+.cartchip .count {
+  position: absolute; top: -6px; right: -8px;
+  background: #ff2fa0; color: #fff; font-size: 11px; font-weight: bold;
+  border-radius: 10px; padding: 2px 6px; min-width: 18px; text-align: center;
+}
+.greet {
+  background: #1c1020; border-top: 1px solid #2a1f36; border-bottom: 1px solid #2a1f36;
+  padding: 10px 14px; text-align: center; font-size: 15px; color: #d9c8e6;
+}
+.greet b { color: #ff5cb8; }
+.grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  padding: 14px; padding-bottom: 90px;
+}
+.card {
+  background: #171220; border: 1px solid rgba(255, 47, 160, 0.28);
+  border-radius: 16px; padding: 10px;
+  box-shadow: 0 0 14px rgba(255, 47, 160, 0.18);
+}
+.imgwrap { position: relative; margin-bottom: 10px; }
+.imgwrap img, .imgwrap .ph {
+  width: 100%; height: 150px; object-fit: cover; border-radius: 12px; display: block;
+}
+.imgwrap .ph {
+  background: linear-gradient(135deg, #3a1030, #1c1030);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; font-weight: bold; color: #ff5cb8;
+}
+.heart {
+  position: absolute; top: 8px; right: 8px;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(0,0,0,0.45); border: none; color: #fff;
+  font-size: 17px; line-height: 1; cursor: pointer;
+}
+.hit {
+  position: absolute; top: 8px; left: 8px;
+  background: #ff2fa0; color: #fff; font-size: 12px; font-weight: bold;
+  border-radius: 14px; padding: 4px 10px;
+}
+.spec {
+  font-size: 11px; letter-spacing: 2px; color: #9a8fa8;
+  text-transform: uppercase; margin-bottom: 4px; min-height: 13px;
+}
+.name { font-size: 16px; font-weight: bold; line-height: 1.25; min-height: 40px; }
+.price { font-size: 19px; font-weight: bold; margin: 8px 0 10px; }
+.add {
+  width: 100%; border: none; border-radius: 24px; padding: 12px 0;
+  font-size: 15px; font-weight: bold; color: #fff; cursor: pointer;
+  background: #ff2fa0;
+  box-shadow: 0 0 16px rgba(255, 47, 160, 0.55);
+}
+.add:active { transform: scale(0.97); }
+.add.incart { background: #b0146a; }
+.cartbar {
+  position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 20;
+  border: none; border-radius: 16px; padding: 16px;
+  font-size: 17px; font-weight: bold; color: #fff; cursor: pointer;
+  background: #ff2fa0;
+  box-shadow: 0 0 20px rgba(255, 47, 160, 0.6);
+}
+.cartbar:disabled { background: #241d31; color: #6d6380; box-shadow: none; }
 </style>
 </head>
 <body>
-<div id="list"></div>
-<button class="cart" id="cartBtn">Cart: 0</button>
+<div class="header">
+  <div class="logo">KKShop</div>
+  <div class="title">KKShop</div>
+  <div class="cartchip">&#128722;<span class="count" id="count">0</span></div>
+</div>
+<div class="greet" id="greet">Привет! Рады видеть в KKShop</div>
+<div class="grid" id="list"></div>
+<button class="cartbar" id="cartBtn" disabled>Корзина пуста</button>
 <script>
-var CATALOG = [["p1", "Product 1", 500, ""], ["p2", "Product 2", 700, ""], ["p3", "Product 3", 900, ""]];
+var SHOP = "KKShop";
+var CATALOG = [{"id": "p1", "name": "Товар 1", "price": 500, "spec": "", "img": "", "hit": false}, {"id": "p2", "name": "Товар 2", "price": 700, "spec": "", "img": "", "hit": false}, {"id": "p3", "name": "Товар 3", "price": 900, "spec": "", "img": "", "hit": false}, {"id": "p4", "name": "Товар 4", "price": 450, "spec": "", "img": "", "hit": false}];
 var cart = {};
+var fav = {};
 var tg = Telegram.WebApp;
 tg.expand();
+
+var u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+if (u) {
+  var name = u.username ? ("@" + u.username) : (u.first_name || "");
+  if (name) {
+    document.getElementById("greet").innerHTML =
+      "Привет, <b>" + name + "</b>! Рады видеть в " + SHOP;
+  }
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 
 function render() {
   var list = document.getElementById("list");
   list.innerHTML = "";
-  var total = 0;
+  var total = 0, qtySum = 0;
   for (var i = 0; i < CATALOG.length; i++) {
     var item = CATALOG[i];
-    var qty = cart[item[0]] || 0;
-    total += item[2] * qty;
-    var div = document.createElement("div");
-    div.className = "item";
-    var html = "<div class='info'><div class='name'>" + item[1] +
-               "</div><div class='price'>" + item[2] + "</div></div>";
-    if (item[3]) {
-      html = "<img src='" + item[3] + "'>" + html;
-    }
-    div.innerHTML = html;
+    var qty = cart[item.id] || 0;
+    total += item.price * qty;
+    qtySum += qty;
+
+    var card = document.createElement("div");
+    card.className = "card";
+
+    var imghtml = item.img
+      ? "<img src='" + esc(item.img) + "'>"
+      : "<div class='ph'>" + esc((item.name || "?").charAt(0).toUpperCase()) + "</div>";
+    var hit = item.hit ? "<div class='hit'>&#128293; ХИТ</div>" : "";
+    card.innerHTML =
+      "<div class='imgwrap'>" + imghtml +
+      "<button class='heart' data-fav='" + item.id + "'>&#9825;</button>" + hit + "</div>" +
+      "<div class='spec'>" + esc(item.spec || "") + "</div>" +
+      "<div class='name'>" + esc(item.name) + "</div>" +
+      "<div class='price'>" + item.price + " &#8381;</div>";
+
     var btn = document.createElement("button");
-    btn.textContent = qty ? ("In cart: " + qty) : "+ Add";
+    btn.className = "add" + (qty ? " incart" : "");
+    btn.textContent = qty ? ("В корзине: " + qty) : "+ В корзину";
     btn.onclick = (function(id) {
       return function() { cart[id] = (cart[id] || 0) + 1; render(); };
-    })(item[0]);
-    div.appendChild(btn);
-    list.appendChild(div);
+    })(item.id);
+    card.appendChild(btn);
+
+    list.appendChild(card);
   }
+  var hearts = list.querySelectorAll(".heart");
+  for (var j = 0; j < hearts.length; j++) {
+    hearts[j].onclick = (function(el) {
+      return function() {
+        var id = el.getAttribute("data-fav");
+        fav[id] = !fav[id];
+        el.innerHTML = fav[id] ? "&#9829;" : "&#9825;";
+      };
+    })(hearts[j]);
+  }
+  document.getElementById("count").textContent = qtySum;
   var cartBtn = document.getElementById("cartBtn");
-  cartBtn.textContent = total ? ("Cart: " + total + " - order") : "Cart is empty";
-  cartBtn.disabled = !total;
+  cartBtn.disabled = !qtySum;
+  cartBtn.textContent = qtySum
+    ? ("Оформить · " + qtySum + " шт · " + total + " ₽")
+    : "Корзина пуста";
 }
 
 document.getElementById("cartBtn").onclick = function() {
@@ -66,10 +178,10 @@ document.getElementById("cartBtn").onclick = function() {
   var total = 0;
   for (var i = 0; i < CATALOG.length; i++) {
     var item = CATALOG[i];
-    var qty = cart[item[0]] || 0;
+    var qty = cart[item.id] || 0;
     if (qty) {
-      items.push(item[1] + " x " + qty + " = " + item[2] * qty);
-      total += item[2] * qty;
+      items.push(item.name + " x " + qty + " = " + item.price * qty + " ₽");
+      total += item.price * qty;
     }
   }
   tg.sendData(JSON.stringify({ items: items, total: String(total) }));
