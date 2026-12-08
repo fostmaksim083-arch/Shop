@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body { font-family: sans-serif; margin: 0; padding: 15px;
+       background: var(--tg-theme-bg-color, #fff);
+       color: var(--tg-theme-text-color, #000); }
+.item { display: flex; align-items: center; gap: 12px; padding: 10px;
+        margin-bottom: 10px; border-radius: 12px;
+        background: var(--tg-theme-secondary-bg-color, #f2f2f2); }
+.item img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
+.info { flex: 1; }
+.name { font-weight: bold; }
+.price { opacity: 0.7; }
+button { border: none; border-radius: 8px; padding: 8px 14px; font-size: 15px;
+         background: var(--tg-theme-button-color, #2481cc);
+         color: var(--tg-theme-button-text-color, #fff); }
+.cart { position: fixed; bottom: 15px; left: 15px; right: 15px;
+        padding: 14px; font-size: 16px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<div id="list"></div>
+<button class="cart" id="cartBtn">Cart: 0</button>
+<script>
+var CATALOG = [["p1", "Product 1", 500, ""], ["p2", "Product 2", 700, ""], ["p3", "Product 3", 900, ""]];
+var cart = {};
+var tg = Telegram.WebApp;
+tg.expand();
+
+function render() {
+  var list = document.getElementById("list");
+  list.innerHTML = "";
+  var total = 0;
+  for (var i = 0; i < CATALOG.length; i++) {
+    var item = CATALOG[i];
+    var qty = cart[item[0]] || 0;
+    total += item[2] * qty;
+    var div = document.createElement("div");
+    div.className = "item";
+    var html = "<div class='info'><div class='name'>" + item[1] +
+               "</div><div class='price'>" + item[2] + "</div></div>";
+    if (item[3]) {
+      html = "<img src='" + item[3] + "'>" + html;
+    }
+    div.innerHTML = html;
+    var btn = document.createElement("button");
+    btn.textContent = qty ? ("In cart: " + qty) : "+ Add";
+    btn.onclick = (function(id) {
+      return function() { cart[id] = (cart[id] || 0) + 1; render(); };
+    })(item[0]);
+    div.appendChild(btn);
+    list.appendChild(div);
+  }
+  var cartBtn = document.getElementById("cartBtn");
+  cartBtn.textContent = total ? ("Cart: " + total + " - order") : "Cart is empty";
+  cartBtn.disabled = !total;
+}
+
+document.getElementById("cartBtn").onclick = function() {
+  var items = [];
+  var total = 0;
+  for (var i = 0; i < CATALOG.length; i++) {
+    var item = CATALOG[i];
+    var qty = cart[item[0]] || 0;
+    if (qty) {
+      items.push(item[1] + " x " + qty + " = " + item[2] * qty);
+      total += item[2] * qty;
+    }
+  }
+  tg.sendData(JSON.stringify({ items: items, total: String(total) }));
+};
+render();
+</script>
+</body>
+</html>
