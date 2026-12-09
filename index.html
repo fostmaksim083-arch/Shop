@@ -19,6 +19,7 @@ header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px
 .logo-ring{width:44px;height:44px;border-radius:50%;padding:2px;background:conic-gradient(var(--pink),#7b2bff,#22d3ee,var(--pink));animation:spin 4s linear infinite;flex:0 0 auto}
 @keyframes spin{to{transform:rotate(360deg)}}
 .logo-in{width:100%;height:100%;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--pink)}
+.logo-in img,.avatar-in img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 hbrand{font-weight:800;font-size:20px;letter-spacing:.3px;flex:1}
 .iconbtn{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
 .cartbadge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 12px var(--pink)}
@@ -95,15 +96,15 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:26px 0 10px}
 </div>
 
 <header>
-  <div class="logo-ring"><div class="logo-in">LCS</div></div>
+  <div class="logo-ring"><div class="logo-in"><img src="logo.png" alt="LCS" onerror="this.parentNode.textContent='LCS'"></div></div>
   <hbrand>LCS SHOP</hbrand>
-  <div class="iconbtn" onclick="go('#contacts')">🔒</div>
-  <div class="iconbtn" onclick="openCart()">🛍<span class="cartbadge" id="cartcount">0</span></div>
-  <div class="iconbtn" onclick="openDrawer()">☰</div>
+  <div class="iconbtn" id="btnLock" role="button">🔒</div>
+  <div class="iconbtn" id="btnCart" role="button">🛍<span class="cartbadge" id="cartcount">0</span></div>
+  <div class="iconbtn" id="btnMenu" role="button">☰</div>
 </header>
 <div class="greet" id="greet">Привет! Рады видеть в LCS SHOP</div>
 
-<div class="avatarbox"><div class="avatar-ring"><div class="avatar-in" id="avatar">🛍</div></div></div>
+<div class="avatarbox"><div class="avatar-ring"><div class="avatar-in" id="avatar"><img src="logo.png" alt="LCS" onerror="this.parentNode.textContent='🛍'"></div></div></div>
 
 <div class="wrap">
   <section id="catalog">
@@ -162,25 +163,25 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:26px 0 10px}
   <section id="giveaway" style="margin-top:60px">
     <div class="eyebrow">РОЗЫГРЫШ</div>
     <h1 class="big">Розыгрыш для покупателей.</h1>
-    <p class="desc">Разыгрываем товары среди покупателей. Условия и актуальный розыгрыш — напишите мне в Telegram: <b style="color:var(--pink)">@Fostixo</b></p>
+    <p class="desc">Разыгрываем товары среди покупателей. Условия и актуальный розыгрыш — напишите мне в Telegram: <b style="color:var(--pink)">@FostixoT</b></p>
   </section>
 
   <section id="contacts" style="margin-top:70px;text-align:center">
     <span class="cbadge"><span class="dot">●</span> ПРОДАВЕЦ НА СВЯЗИ</span>
     <h1 class="big" style="margin-top:14px">Вопрос по вкусу?<br>Напишите.</h1>
     <p class="desc">Отвечу в Telegram, обычно — в течение часа.</p>
-    <a class="neonbtn" href="https://t.me/Fostixo" target="_blank">✈ @Fostixo</a>
+    <a class="neonbtn" href="https://t.me/FostixoT" target="_blank">✈ @FostixoT</a>
     <div class="contactcard" style="text-align:left"><div class="cicon">🕐</div><div class="t">Ежедневно</div><div class="s">Ежедневно 10:00 — 23:00</div></div>
-    <div class="contactcard" style="text-align:left"><div class="cicon">💬</div><div class="t">Telegram</div><div class="s">@Fostixo</div></div>
+    <div class="contactcard" style="text-align:left"><div class="cicon">💬</div><div class="t">Telegram</div><div class="s">@FostixoT</div></div>
     <div class="contactcard" style="text-align:left"><div class="cicon">🛡</div><div class="t">Только 18+</div><div class="s">Оригинальная продукция</div></div>
   </section>
-  <footer>LCS SHOP · Только для совершеннолетних · @Fostixo</footer>
+  <footer>LCS SHOP · Только для совершеннолетних · @FostixoT</footer>
 </div>
 
 <div class="dim" id="dim" onclick="closeAll()"></div>
 <div class="drawer" id="drawer">
   <div style="display:flex;justify-content:space-between;align-items:center">
-    <div style="display:flex;gap:10px;align-items:center"><div class="logo-ring"><div class="logo-in">LCS</div></div><b style="font-size:20px">LCS SHOP</b></div>
+    <div style="display:flex;gap:10px;align-items:center"><div class="logo-ring"><div class="logo-in"><img src="logo.png" alt="LCS" onerror="this.parentNode.textContent='LCS'"></div></div><b style="font-size:20px">LCS SHOP</b></div>
     <span style="cursor:pointer;font-size:20px" onclick="closeAll()">✕</span>
   </div>
   <div style="margin-top:14px">
@@ -192,7 +193,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:26px 0 10px}
     <div class="ditem" onclick="closeAll();go('#contacts')">Контакты <span class="arr">›</span></div>
   </div>
   <button class="ghostbtn" onclick="closeAll();openCart()">🛍 Корзина · <span id="cartcount2">0</span></button>
-  <a class="neonbtn" href="https://t.me/Fostixo" target="_blank" style="margin-top:6px">✈ Написать @Fostixo</a>
+  <a class="neonbtn" href="https://t.me/FostixoT" target="_blank" style="margin-top:6px">✈ Написать @FostixoT</a>
 </div>
 
 <div class="modal" id="pmodal"><div class="msheet" id="msheet"></div></div>
@@ -210,21 +211,25 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:26px 0 10px}
 </div>
 
 <script>
-var SHOP="LCS SHOP", CONTACT="@Fostixo", CONTACT_LINK="Fostixo";
+var SHOP="LCS SHOP", CONTACT="@FostixoT", CONTACT_LINK="FostixoT";
 var PRODUCTS=[{"name": "LCS Малина", "price": 500, "category": "Жидкости", "brand": "LCS", "strength": 35, "stock": 10, "hit": true, "emoji": "🍓", "flavors": ["Малина", "Малина-лёд"], "id": 0}, {"name": "LCS Тропик", "price": 700, "category": "Жидкости", "brand": "LCS", "strength": 50, "stock": 8, "hit": false, "emoji": "🥭", "flavors": ["Манго", "Ананас"], "id": 1}, {"name": "LCS Вишня", "price": 900, "category": "Жидкости", "brand": "LCS", "strength": 90, "stock": 5, "hit": false, "emoji": "🍒", "flavors": ["Вишня", "Вишня-кола"], "id": 2}, {"name": "LCS Яблоко", "price": 450, "category": "Жидкости", "brand": "LCS", "strength": 20, "stock": 12, "hit": false, "emoji": "🍏", "flavors": ["Зелёное яблоко", "Яблоко-мята"], "id": 3}];
 var CATS=["Жидкости", "Одноразовые", "POD-системы", "Картриджи", "Испарители", "Пластилины", "Снюс", "Сигареты", "Расходники"];
 var cart={}, state={cat:"Жидкости",str:"all",brand:"all",sort:null,stockOnly:false,q:""};
 function fmt(n){return n.toLocaleString("ru-RU")+" ₽"}
 function esc(s){return (s+"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function bind(id,fn){var el=document.getElementById(id);if(el)el.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();fn()})}
+bind("btnLock",function(){go("#contacts")});
+bind("btnCart",openCart);
+bind("btnMenu",openDrawer);
 function passAge(){localStorage.lcs18="1";document.getElementById("agegate").style.display="none"}
 if(localStorage.lcs18)document.getElementById("agegate").style.display="none";
 
 // приветствие и аватар
 try{var t=window.Telegram&&Telegram.WebApp;if(t){t.expand();t.ready();
  var u=t.initDataUnsafe&&t.initDataUnsafe.user;
- if(u){document.getElementById("greet").innerHTML="Привет, <b>@"+(u.username?("@"+u.username):u.first_name)+"</b>! Рады видеть в "+SHOP;
+ if(u){document.getElementById("greet").innerHTML="Привет, <b>"+(u.username?("@"+u.username):u.first_name)+"</b>! Рады видеть в "+SHOP;
   if(u.photo_url)document.getElementById("avatar").innerHTML='<img src="'+u.photo_url+'">';
-  else if(u.first_name)document.getElementById("avatar").textContent=u.first_name[0].toUpperCase();}
+  else document.getElementById("avatar").innerHTML='<img src="logo.png" onerror="this.parentNode.textContent='🛍'">';}
 }}catch(e){}
 
 function go(sel){var el=document.querySelector(sel);if(el)el.scrollIntoView({behavior:"smooth"})}
