@@ -186,7 +186,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:26px 0 10px}
   </div>
   <div style="margin-top:14px">
     <div class="ditem" onclick="closeAll();go('#giveaway')">Розыгрыш <span class="arr">›</span></div>
-    <div class="ditem" onclick="closeAll();go(\'#catalog\')">Каталог <span class="arr">›</span></div>
+    <div class="ditem" onclick="closeAll();go('#catalog')">Каталог <span class="arr">›</span></div>
     <div class="ditem" onclick="closeAll();go('#brands')">Бренды <span class="arr">›</span></div>
     <div class="ditem" onclick="closeAll();go('#about')">О нас <span class="arr">›</span></div>
     <div class="ditem" onclick="closeAll();go('#delivery')">Доставка <span class="arr">›</span></div>
@@ -278,7 +278,7 @@ document.getElementById("pmodal").addEventListener("click",function(e){if(e.targ
 function openCart(){document.getElementById("cartview").classList.add("show");renderCart()}
 function closeCart(){document.getElementById("cartview").classList.remove("show")}
 function renderCart(){var keys=Object.keys(cart);
- if(!keys.length){document.getElementById("cartbody").innerHTML='<div style="text-align:center;padding-top:140px"><div style="width:64px;height:100px;border:1px solid #444;border-radius:14px;margin:0 auto;background:linear-gradient(180deg,#222,#111)"></div><h2 style="margin:22px 0 8px">Пока пусто</h2><p class="desc">Выберите вкус в каталоге.</p><button class="neonbtn" onclick="closeCart();go('#catalog')">В каталог</button></div>';return}
+ if(!keys.length){document.getElementById("cartbody").innerHTML='<div style="text-align:center;padding-top:140px"><div style="width:64px;height:100px;border:1px solid #444;border-radius:14px;margin:0 auto;background:linear-gradient(180deg,#222,#111)"></div><h2 style="margin:22px 0 8px">Пока пусто</h2><p class="desc">Выберите вкус в каталоге.</p><button class="neonbtn" onclick="closeCart();go(\'#catalog\')">В каталог</button></div>';return}
  var h="",total=0,qty=0;keys.forEach(function(k){var it=cart[k];total+=it.p.price*it.q;qty+=it.q;
   h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b>'+esc(it.p.name)+(it.fl?" · "+esc(it.fl):"")+'</b><div class="pstock">'+fmt(it.p.price)+"</div></div><div class='qty' style='gap:8px'><button onclick='cz(""+encodeURIComponent(k)+"",-1)'>−</button><b>"+it.q+"</b><button onclick='cz(""+encodeURIComponent(k)+"",1)'>+</button></div></div>"});
  h+='<div class="card" style="text-align:center"><div class="lbl">ИТОГО</div><div style="font-size:26px;font-weight:800;color:var(--pink)">'+fmt(total)+'</div><button class="neonbtn" onclick="checkout()">Оформить заказ</button></div>';
