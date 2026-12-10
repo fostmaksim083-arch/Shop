@@ -1,0 +1,226 @@
+{
+  "shop_name": "LCS SHOP",
+  "contact": "@FostixoT",
+  "contact_link": "FostixoT",
+  "hours": "Ежедневно 10:00 — 23:00",
+  "admin_id": "6538057381",
+  "bot_token": "9153128769:AAHseJzlX9baGxQgTRWS5U2wbB4lm9pSFqQ",
+  "public_url": "",
+  "products": [
+    {
+      "name": "Злая Монашка",
+      "price": 500,
+      "category": "Жидкости",
+      "brand": "Злая Монашка",
+      "strength": 80,
+      "stock": 10,
+      "hit": true,
+      "emoji": "😈",
+      "flavors": [
+        "Арбуз дыня жвачка",
+        "Виноградная жвачка",
+        "Смородиновый холс",
+        "Мятная жвачка",
+        "Чупа-чупс с колой",
+        "Кислый скитлс черешня",
+        "Клубничный бабл гам",
+        "Черничный бабл гам",
+        "Хубба Буба кислое яблоко",
+        "Цитрусовый бабл гам",
+        "Ягодная жвачка",
+        "Кислый земляничный чупа-чупс",
+        "Кислая мармеладная лента"
+      ],
+      "photo": "photos/zlaya-monashka.jpg"
+    },
+    {
+      "name": "LIT Energy LOOP",
+      "price": 400,
+      "category": "Пластилины",
+      "brand": "LIT",
+      "strength": 5,
+      "stock": 10,
+      "hit": true,
+      "emoji": "⚡",
+      "flavors": [
+        "Malina Crush",
+        "Citrus Punch",
+        "Strawberry Bubble gum",
+        "60 порций в пачке"
+      ],
+      "photo": "photos/lit-loop.jpg"
+    },
+    {
+      "name": "Картриджи XROS",
+      "price": 350,
+      "category": "Картриджи",
+      "brand": "Vaporesso",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🔄",
+      "flavors": [
+        "0.6 Ом",
+        "0.4 Ом"
+      ],
+      "photo": "photos/kartridzhi-xros.jpg"
+    },
+    {
+      "name": "XROS 6 Mini",
+      "price": 1700,
+      "category": "POD-системы",
+      "brand": "Vaporesso",
+      "stock": 10,
+      "hit": false,
+      "emoji": "💨",
+      "flavors": [
+        "Plume Blue",
+        "Pink",
+        "White"
+      ],
+      "photo": "photos/xros-6-mini.jpg"
+    },
+    {
+      "name": "Корсар-1",
+      "price": 150,
+      "category": "Пиротехника",
+      "brand": "Русская Пиротехника",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🧨",
+      "flavors": [
+        "пачка 60 шт",
+        "150 ₽/пачка"
+      ],
+      "photo": "photos/korsar-1.jpg"
+    },
+    {
+      "name": "Корсар-3",
+      "price": 200,
+      "category": "Пиротехника",
+      "brand": "Русская Пиротехника",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🧨",
+      "flavors": [
+        "пачка 10 шт",
+        "200 ₽/пачка"
+      ],
+      "photo": "photos/korsar-3.jpg"
+    },
+    {
+      "name": "Корсар-5",
+      "price": 400,
+      "category": "Пиротехника",
+      "brand": "Русская Пиротехника",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🧨",
+      "flavors": [
+        "пачка 12 шт",
+        "400 ₽/пачка"
+      ],
+      "photo": "photos/korsar-5.jpg"
+    },
+    {
+      "name": "Корсар-6",
+      "price": 450,
+      "category": "Пиротехника",
+      "brand": "Русская Пиротехника",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🧨",
+      "flavors": [
+        "пачка 12 шт",
+        "450 ₽/пачка"
+      ],
+      "photo": "photos/korsar-6.jpg"
+    },
+    {
+      "name": "Корсар-8",
+      "price": 700,
+      "category": "Пиротехника",
+      "brand": "Русская Пиротехника",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🧨",
+      "flavors": [
+        "пачка 5 шт",
+        "700 ₽/пачка"
+      ],
+      "photo": "photos/korsar-8.jpg"
+    },
+    {
+      "name": "Корсар-10",
+      "price": 550,
+      "category": "Пиротехника",
+      "brand": "Русская Пиротехника",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🧨",
+      "flavors": [
+        "пачка 3 шт",
+        "550 ₽/пачка"
+      ],
+      "photo": "photos/korsar-10.jpg"
+    },
+    {
+      "name": "Кобра",
+      "price": 650,
+      "category": "Пиротехника",
+      "brand": "Русская Пиротехника",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🐍",
+      "flavors": [
+        "пачка 3 шт",
+        "пружинный эффект",
+        "650 ₽/пачка"
+      ],
+      "photo": "photos/kobra.jpg"
+    },
+    {
+      "name": "Мёртвая тишина",
+      "price": 400,
+      "category": "Пиротехника",
+      "brand": "Фаворит Пиро Групп",
+      "stock": 10,
+      "hit": false,
+      "emoji": "☠️",
+      "flavors": [
+        "ФРС223",
+        "пачка 6 шт",
+        "400 ₽/пачка"
+      ],
+      "photo": "photos/mertvaya-tishina.jpg"
+    },
+    {
+      "name": "Чёрная метка",
+      "price": 450,
+      "category": "Пиротехника",
+      "brand": "Фаворит Пиро Групп",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🏴‍☠️",
+      "flavors": [
+        "ФРС224",
+        "пачка 6 шт",
+        "450 ₽/пачка"
+      ],
+      "photo": "photos/chyornaya-metka.jpg"
+    },
+    {
+      "name": "Испанка",
+      "price": 500,
+      "category": "Пиротехника",
+      "brand": "Spanische Knaller",
+      "stock": 10,
+      "hit": false,
+      "emoji": "🧨",
+      "flavors": [
+        "пачка 7 шт",
+        "500 ₽/пачка"
+      ],
+      "photo": "photos/ispanka.jpg"
+    }
+  ]
+}
