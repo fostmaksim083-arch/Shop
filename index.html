@@ -42,7 +42,7 @@ h1.big{font-size:34px;line-height:1.15;font-weight:800;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;position:relative;cursor:pointer}
 .pcard:active{transform:scale(.98)}
-.ph{height:96px;border-radius:12px;background:linear-gradient(135deg,#2b0f3a,#0e1c5e);display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:8px}.ph img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.ph{height:96px;border-radius:12px;background:linear-gradient(135deg,#2b0f3a,#0e1c5e);display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:8px}
 .hit{position:absolute;top:8px;right:8px;background:var(--pink);font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;box-shadow:0 0 10px var(--pink)}
 .out{opacity:.45}
 .pname{font-weight:700;font-size:14px;min-height:36px}
@@ -259,7 +259,7 @@ function render(){
  if(state.sort==="hard")list.sort(function(a,b){return b.strength-a.strength});
  if(state.sort==="new")list.reverse();
  document.getElementById("found").textContent="НАЙДЕНО: "+list.length;
- var h="";list.forEach(function(p){h+='<div class="pcard'+(p.stock<=0?" out":"")+'" onclick="openP('+p.id+')">'+(p.hit?'<span class="hit">ХИТ</span>':"")+'<div class="ph">'+(p.photo?'<img src="'+p.photo+'" alt="" loading="lazy">':p.emoji)+'</div><div class="pname">'+esc(p.name)+'</div><div class="pprice">'+fmt(p.price)+'</div><div class="pstock">'+(p.stock>0?"В наличии: "+p.stock:"Нет в наличии")+"</div></div>"});
+ var h="";list.forEach(function(p){h+='<div class="pcard'+(p.stock<=0?" out":"")+'" onclick="openP('+p.id+')">'+(p.hit?'<span class="hit">ХИТ</span>':"")+'<div class="ph">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="" loading="lazy">':p.emoji)+'</div><div class="pname">'+esc(p.name)+'</div><div class="pprice">'+fmt(p.price)+'</div><div class="pstock">'+(p.stock>0?"В наличии: "+p.stock:"Нет в наличии")+"</div></div>"});
  document.getElementById("products").innerHTML=h||'<p class="desc">Ничего не найдено — попробуйте другой фильтр.</p>'}
 document.getElementById("search").addEventListener("input",function(e){state.q=e.target.value;render()});
 
@@ -267,8 +267,9 @@ document.getElementById("search").addEventListener("input",function(e){state.q=e
 var cur=null,curQty=1,curFlavor=null;
 function openP(id){PRODUCTS.forEach(function(p){if(p.id===id)cur=p});curQty=1;curFlavor=(cur.flavors&&cur.flavors[0])||null;
  var f="";(cur.flavors||[]).forEach(function(fl,i){f+='<span class="chip'+(i===0?" on":"")+'" onclick="pickFlavor(this,\''+fl.replace(/'/g,"\\'")+'\')">'+esc(fl)+"</span>"});
- document.getElementById("msheet").innerHTML='<div style="text-align:center">'+(cur.photo?'<img src="'+cur.photo+'" style="max-width:100%;max-height:320px;border-radius:16px" alt="">':'<div style="font-size:56px">'+cur.emoji+'</div>')+'</div><h2 style="margin:8px 0">'+esc(cur.name)+'</h2><div class="pprice" style="font-size:22px">'+fmt(cur.price)+'</div><div class="pstock">В наличии: '+cur.stock+' · '+esc(cur.brand)+(cur.strength?' · '+cur.strength+' mg':'')+'</div>'+(f?'<div class="lbl">ВКУС</div><div class="chiprow">'+f+"</div>":"")+'<div class="lbl">КОЛИЧЕСТВО</div><div class="qty"><button onclick="qz(-1)">−</button><b id="qv">1</b><button onclick="qz(1)">+</button></div><button class="neonbtn" style="max-width:none" onclick="addCart()">В корзину · <span id="qsum"></span></button>';
+ document.getElementById("msheet").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><button class="ghostbtn" onclick="closeP()">← Назад</button></div>'+(cur.photo?'<img src="'+esc(cur.photo)+'" style="width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-bottom:12px">':'<div style="text-align:center;font-size:56px">'+cur.emoji+'</div>')<h2 style="margin:8px 0">'+esc(cur.name)+'</h2><div class="pprice" style="font-size:22px">'+fmt(cur.price)+'</div><div class="pstock">В наличии: '+cur.stock+' · '+esc(cur.brand)+(cur.strength?' · '+cur.strength+' mg':'')+'</div>'+(f?'<div class="lbl">ВКУС</div><div class="chiprow">'+f+"</div>":"")+'<div class="lbl">КОЛИЧЕСТВО</div><div class="qty"><button onclick="qz(-1)">−</button><b id="qv">1</b><button onclick="qz(1)">+</button></div><button class="neonbtn" style="max-width:none" onclick="addCart()">В корзину · <span id="qsum"></span></button>';
  updSum();document.getElementById("pmodal").classList.add("show")}
+function closeP(){document.getElementById("pmodal").classList.remove("show")}
 function updSum(){document.getElementById("qsum").textContent=fmt(cur.price*curQty);document.getElementById("qv").textContent=curQty}
 function qz(d){curQty=Math.max(1,Math.min(cur.stock||99,curQty+d));updSum()}
 function pickFlavor(el,f){var ch=el.parentNode.children;for(var i=0;i<ch.length;i++)ch[i].classList.remove("on");el.classList.add("on");curFlavor=f}
