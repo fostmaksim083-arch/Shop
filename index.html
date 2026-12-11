@@ -42,7 +42,7 @@ h1.big{font-size:34px;line-height:1.15;font-weight:800;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;position:relative;cursor:pointer}
 .pcard:active{transform:scale(.98)}
-.ph{height:96px;border-radius:12px;background:linear-gradient(135deg,#2b0f3a,#0e1c5e);display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:8px}
+.ph{height:96px;border-radius:12px;background:linear-gradient(135deg,#2b0f3a,#0e1c5e);display:flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:8px}.ph img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .hit{position:absolute;top:8px;right:8px;background:var(--pink);font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px;box-shadow:0 0 10px var(--pink)}
 .out{opacity:.45}
 .pname{font-weight:700;font-size:14px;min-height:36px}
@@ -216,7 +216,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:26px 0 10px}
 var SHOP="LCS SHOP", CONTACT="@FostixoT", CONTACT_LINK="FostixoT";
 var PRODUCTS=[{"name": "Злая Монашка", "price": 500, "category": "Жидкости", "brand": "Злая Монашка", "strength": 80, "stock": 10, "hit": true, "emoji": "😈", "flavors": ["Арбуз дыня жвачка", "Виноградная жвачка", "Смородиновый холс", "Мятная жвачка", "Чупа-чупс с колой", "Кислый скитлс черешня", "Клубничный бабл гам", "Черничный бабл гам", "Хубба Буба кислое яблоко", "Цитрусовый бабл гам", "Ягодная жвачка", "Кислый земляничный чупа-чупс", "Кислая мармеладная лента"], "photo": "photos/zlaya-monashka.jpg", "id": 0}, {"name": "LIT Energy LOOP", "price": 400, "category": "Пластилины", "brand": "LIT", "strength": 5, "stock": 10, "hit": true, "emoji": "⚡", "flavors": ["Malina Crush", "Citrus Punch", "Strawberry Bubble gum", "60 порций в пачке"], "photo": "photos/lit-loop.jpg", "id": 1}, {"name": "Картриджи XROS", "price": 350, "category": "Картриджи", "brand": "Vaporesso", "stock": 10, "hit": false, "emoji": "🔄", "flavors": ["0.6 Ом", "0.4 Ом"], "photo": "photos/kartridzhi-xros.jpg", "id": 2}, {"name": "XROS 6 Mini", "price": 1700, "category": "POD-системы", "brand": "Vaporesso", "stock": 10, "hit": false, "emoji": "💨", "flavors": ["Plume Blue", "Pink", "White"], "photo": "photos/xros-6-mini.jpg", "id": 3}, {"name": "Корсар-1", "price": 150, "category": "Пиротехника", "brand": "Русская Пиротехника", "stock": 10, "hit": false, "emoji": "🧨", "flavors": ["пачка 60 шт", "150 ₽/пачка"], "photo": "photos/korsar-1.jpg", "id": 4}, {"name": "Корсар-3", "price": 200, "category": "Пиротехника", "brand": "Русская Пиротехника", "stock": 10, "hit": false, "emoji": "🧨", "flavors": ["пачка 10 шт", "200 ₽/пачка"], "photo": "photos/korsar-3.jpg", "id": 5}, {"name": "Корсар-5", "price": 400, "category": "Пиротехника", "brand": "Русская Пиротехника", "stock": 10, "hit": false, "emoji": "🧨", "flavors": ["пачка 12 шт", "400 ₽/пачка"], "photo": "photos/korsar-5.jpg", "id": 6}, {"name": "Корсар-6", "price": 450, "category": "Пиротехника", "brand": "Русская Пиротехника", "stock": 10, "hit": false, "emoji": "🧨", "flavors": ["пачка 12 шт", "450 ₽/пачка"], "photo": "photos/korsar-6.jpg", "id": 7}, {"name": "Корсар-8", "price": 700, "category": "Пиротехника", "brand": "Русская Пиротехника", "stock": 10, "hit": false, "emoji": "🧨", "flavors": ["пачка 5 шт", "700 ₽/пачка"], "photo": "photos/korsar-8.jpg", "id": 8}, {"name": "Корсар-10", "price": 550, "category": "Пиротехника", "brand": "Русская Пиротехника", "stock": 10, "hit": false, "emoji": "🧨", "flavors": ["пачка 3 шт", "550 ₽/пачка"], "photo": "photos/korsar-10.jpg", "id": 9}, {"name": "Кобра", "price": 650, "category": "Пиротехника", "brand": "Русская Пиротехника", "stock": 10, "hit": false, "emoji": "🐍", "flavors": ["пачка 3 шт", "пружинный эффект", "650 ₽/пачка"], "photo": "photos/kobra.jpg", "id": 10}, {"name": "Мёртвая тишина", "price": 400, "category": "Пиротехника", "brand": "Фаворит Пиро Групп", "stock": 10, "hit": false, "emoji": "☠️", "flavors": ["ФРС223", "пачка 6 шт", "400 ₽/пачка"], "photo": "photos/mertvaya-tishina.jpg", "id": 11}, {"name": "Чёрная метка", "price": 450, "category": "Пиротехника", "brand": "Фаворит Пиро Групп", "stock": 10, "hit": false, "emoji": "🏴‍☠️", "flavors": ["ФРС224", "пачка 6 шт", "450 ₽/пачка"], "photo": "photos/chyornaya-metka.jpg", "id": 12}, {"name": "Испанка", "price": 500, "category": "Пиротехника", "brand": "Spanische Knaller", "stock": 10, "hit": false, "emoji": "🧨", "flavors": ["пачка 7 шт", "500 ₽/пачка"], "photo": "photos/ispanka.jpg", "id": 13}];
 var CATS=["Жидкости", "Одноразовые", "POD-системы", "Картриджи", "Испарители", "Пластилины", "Снюс", "Сигареты", "Расходники", "Пиротехника"];
-var cart={}, state={cat:"Все",str:"all",brand:"all",sort:null,stockOnly:false,q:""};
+var cart={}, state={cat:"Жидкости",str:"all",brand:"all",sort:null,stockOnly:false,q:""};
 function fmt(n){return n.toLocaleString("ru-RU")+" ₽"}
 function esc(s){return (s+"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function passAge(){try{localStorage.lcs18="1"}catch(e){}document.getElementById("agegate").style.display="none"}
@@ -235,7 +235,7 @@ function openDrawer(){document.getElementById("drawer").classList.add("open");do
 function closeAll(){document.getElementById("drawer").classList.remove("open");document.getElementById("dim").classList.remove("show")}
 
 // каталог
-function renderCats(){var h="";h+='<span class="chip'+("Все"===state.cat?" on":"")+'" onclick="setCat(this,\'Все\')">Все</span>';CATS.forEach(function(c){h+='<span class="chip'+(c===state.cat?" on":"")+'" onclick="setCat(this,\''+c+'\')">'+c+"</span>"});document.getElementById("catchips").innerHTML=h;
+function renderCats(){var h="";CATS.forEach(function(c){h+='<span class="chip'+(c===state.cat?" on":"")+'" onclick="setCat(this,\''+c+'\')">'+c+"</span>"});document.getElementById("catchips").innerHTML=h;
  var brands=[];PRODUCTS.forEach(function(p){if(p.category===state.cat&&brands.indexOf(p.brand)<0)brands.push(p.brand)});
  var bh='<span class="chip'+(state.brand==="all"?" on":"")+'" onclick="setBrand(this,\'all\')">Все</span>';
  brands.forEach(function(b){bh+='<span class="chip'+(state.brand===b?" on":"")+'" onclick="setBrand(this,\''+b.replace(/'/g,"\\'")+'\')">'+esc(b)+"</span>"});
@@ -247,7 +247,7 @@ function sortOn(el,v){if(state.sort===v){state.sort=null;el.classList.remove("on
 function onlyStock(el){state.stockOnly=!state.stockOnly;el.classList.toggle("on");render()}
 function render(){
  var list=PRODUCTS.filter(function(p){
-  if(state.cat!=="Все"&&p.category!==state.cat)return false;
+  if(p.category!==state.cat)return false;
   if(state.str==="hard"&&p.strength<80)return false;
   if(state.str==="std"&&p.strength>=80)return false;
   if(state.brand!=="all"&&p.brand!==state.brand)return false;
@@ -259,7 +259,7 @@ function render(){
  if(state.sort==="hard")list.sort(function(a,b){return b.strength-a.strength});
  if(state.sort==="new")list.reverse();
  document.getElementById("found").textContent="НАЙДЕНО: "+list.length;
- var h="";list.forEach(function(p){h+='<div class="pcard'+(p.stock<=0?" out":"")+'" onclick="openP('+p.id+')">'+(p.hit?'<span class="hit">ХИТ</span>':"")+'<div class="ph">'+(p.photo?'<img src="'+esc(p.photo)+'" alt="" loading="lazy">':p.emoji)+'</div><div class="pname">'+esc(p.name)+'</div><div class="pprice">'+fmt(p.price)+'</div><div class="pstock">'+(p.stock>0?"В наличии: "+p.stock:"Нет в наличии")+"</div></div>"});
+ var h="";list.forEach(function(p){h+='<div class="pcard'+(p.stock<=0?" out":"")+'" onclick="openP('+p.id+')">'+(p.hit?'<span class="hit">ХИТ</span>':"")+'<div class="ph">'+(p.photo?'<img src="'+p.photo+'" alt="" loading="lazy">':p.emoji)+'</div><div class="pname">'+esc(p.name)+'</div><div class="pprice">'+fmt(p.price)+'</div><div class="pstock">'+(p.stock>0?"В наличии: "+p.stock:"Нет в наличии")+"</div></div>"});
  document.getElementById("products").innerHTML=h||'<p class="desc">Ничего не найдено — попробуйте другой фильтр.</p>'}
 document.getElementById("search").addEventListener("input",function(e){state.q=e.target.value;render()});
 
@@ -267,9 +267,8 @@ document.getElementById("search").addEventListener("input",function(e){state.q=e
 var cur=null,curQty=1,curFlavor=null;
 function openP(id){PRODUCTS.forEach(function(p){if(p.id===id)cur=p});curQty=1;curFlavor=(cur.flavors&&cur.flavors[0])||null;
  var f="";(cur.flavors||[]).forEach(function(fl,i){f+='<span class="chip'+(i===0?" on":"")+'" onclick="pickFlavor(this,\''+fl.replace(/'/g,"\\'")+'\')">'+esc(fl)+"</span>"});
- document.getElementById("msheet").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><button class="ghostbtn" onclick="closeP()">← Назад</button></div>'+(cur.photo?'<img src="'+esc(cur.photo)+'" style="width:100%;max-height:260px;object-fit:cover;border-radius:14px;margin-bottom:12px">':'<div style="text-align:center;font-size:56px">'+cur.emoji+'</div>')+'<h2 style="margin:8px 0">'+esc(cur.name)+'</h2><div class="pprice" style="font-size:22px">'+fmt(cur.price)+'</div><div class="pstock">В наличии: '+cur.stock+' · '+esc(cur.brand)+(cur.strength?' · '+cur.strength+' mg':'')+'</div>'+(f?'<div class="lbl">ВКУС</div><div class="chiprow">'+f+"</div>":"")+'<div class="lbl">КОЛИЧЕСТВО</div><div class="qty"><button onclick="qz(-1)">−</button><b id="qv">1</b><button onclick="qz(1)">+</button></div><button class="neonbtn" style="max-width:none" onclick="addCart()">В корзину · <span id="qsum"></span></button>';
+ document.getElementById("msheet").innerHTML='<div style="text-align:center">'+(cur.photo?'<img src="'+cur.photo+'" style="max-width:100%;max-height:320px;border-radius:16px" alt="">':'<div style="font-size:56px">'+cur.emoji+'</div>')+'</div><h2 style="margin:8px 0">'+esc(cur.name)+'</h2><div class="pprice" style="font-size:22px">'+fmt(cur.price)+'</div><div class="pstock">В наличии: '+cur.stock+' · '+esc(cur.brand)+(cur.strength?' · '+cur.strength+' mg':'')+'</div>'+(f?'<div class="lbl">ВКУС</div><div class="chiprow">'+f+"</div>":"")+'<div class="lbl">КОЛИЧЕСТВО</div><div class="qty"><button onclick="qz(-1)">−</button><b id="qv">1</b><button onclick="qz(1)">+</button></div><button class="neonbtn" style="max-width:none" onclick="addCart()">В корзину · <span id="qsum"></span></button>';
  updSum();document.getElementById("pmodal").classList.add("show")}
-function closeP(){document.getElementById("pmodal").classList.remove("show")}
 function updSum(){document.getElementById("qsum").textContent=fmt(cur.price*curQty);document.getElementById("qv").textContent=curQty}
 function qz(d){curQty=Math.max(1,Math.min(cur.stock||99,curQty+d));updSum()}
 function pickFlavor(el,f){var ch=el.parentNode.children;for(var i=0;i<ch.length;i++)ch[i].classList.remove("on");el.classList.add("on");curFlavor=f}
@@ -298,7 +297,7 @@ function checkout(){var lines=["Новый заказ из "+SHOP],total=0,qty=0
 var secB=document.createElement("section");secB.id="brands";secB.style.marginTop="60px";
 var bh='<div class="eyebrow">БРЕНДЫ</div><h1 class="big">Кто у нас на полке.</h1><div class="chiprow">';
 var allB=[];PRODUCTS.forEach(function(p){if(allB.indexOf(p.brand)<0)allB.push(p.brand)});
-allB.forEach(function(b){bh+='<span class="chip" onclick="state.brand=\''+b.replace(/'/g,"\\'")+'\';state.cat=\'Все\';renderCats();render();go(\'#catalog\')">'+esc(b)+"</span>"});
+allB.forEach(function(b){bh+='<span class="chip" onclick="state.brand=\''+b.replace(/'/g,"\\'")+'\';state.cat=\'Жидкости\';renderCats();render();go(\'#catalog\')">'+esc(b)+"</span>"});
 secB.innerHTML=bh+"</div>";document.querySelector("#catalog").parentNode.appendChild(secB);
 
 renderCats();render();updBadge();
